@@ -1,0 +1,14 @@
+# API container only. Database is MongoDB Atlas (set MONGODB_URI in .env).
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cashlog-api
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+    restart: unless-stopped
